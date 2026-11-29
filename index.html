@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hesea Mart &mdash; Katalog Kebutuhan Sehari-hari Padang Bulan</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/customer.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-logo">HM</div>
+        <div class="brand-text">
+          <span class="brand-name">Hesea Mart</span>
+          <small>Katalog &amp; Layanan Pelanggan</small>
+        </div>
+      </a>
+
+      <button type="button" id="nav-toggle-btn" class="nav-toggle" aria-label="Buka Menu">
+        Menu &#9776;
+      </button>
+
+      <ul id="customer-nav-links" class="nav-links">
+        <li><a href="index.html" class="active">Beranda</a></li>
+        <li><a href="katalog.html" class="">Katalog Produk</a></li>
+        <li>
+          <a href="keranjang.html" class="">
+            Keranjang &amp; Pesan <span class="cart-badge js-cart-count">0</span>
+          </a>
+        </li>
+        <li><a href="profil-toko.html" class="">Profil Toko</a></li>
+      </ul>
+    </div>
+  </header>
+
+
+  <main>
+    <!-- Hero Banner -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-pill">Toko Kelontong Modern &bull; Padang Bulan, Medan</span>
+          <h1>Kebutuhan Harian Lengkap, Harga Jelas, Ambil Praktis di Hesea Mart</h1>
+          <p>
+            Cek ketersediaan beras, minyak goreng, telur, mi instan, gas LPG 3 kg, hingga air galon
+            secara online sebelum datang ke toko. Tidak perlu menunggu balasan pesan lagi.
+          </p>
+          <div class="hero-actions">
+            <a href="katalog.html" class="btn btn-white btn-lg">Lihat Katalog Produk</a>
+            <a href="profil-toko.html" class="btn btn-ghost btn-lg">Lokasi &amp; Jam Buka</a>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <h3>Informasi Cepat Toko</h3>
+          <ul class="hero-info-list">
+            <li>
+              <strong>Jam Operasional</strong>
+              Setiap Hari Pukul 08.00–23.00 WIB
+            </li>
+            <li>
+              <strong>Alamat Toko</strong>
+              Komp. Griya Kampus, Gg. Susuk II Blok A7, Padang Bulan, Medan Baru
+            </li>
+            <li>
+              <strong>Sistem Pemesanan</strong>
+              Pesan online dari rumah/kos, ambil barang langsung di toko (tanpa layanan antar)
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Kategori Produk -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Kategori Produk Hesea Mart</h2>
+            <p>Pilih kategori kebutuhan Anda untuk langsung melihat daftar barang dan harganya.</p>
+          </div>
+          <a href="katalog.html" class="btn btn-outline btn-sm">Semua Produk &rarr;</a>
+        </div>
+        <div id="home-categories" class="category-grid"></div>
+      </div>
+    </section>
+
+    <!-- Produk Unggulan -->
+    <section class="section" style="background-color: var(--white); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Produk Kebutuhan Sehari-hari</h2>
+            <p>Status stok dan harga diperbarui langsung dari sistem pengelolaan Hesea Mart.</p>
+          </div>
+          <a href="katalog.html" class="btn btn-primary btn-sm">Buka Katalog Lengkap</a>
+        </div>
+        <div id="home-featured-products" class="product-grid"></div>
+      </div>
+    </section>
+
+    <!-- Ringkasan Lokasi & Kontak -->
+    <section class="section">
+      <div class="container">
+        <div class="info-grid">
+          <div class="info-box">
+            <h3>Jam Operasional Harian</h3>
+            <p style="color: var(--text-muted);">
+              Hesea Mart melayani pelanggan setiap hari mulai pukul <strong>08.00 hingga 23.00 WIB</strong>.
+            </p>
+          </div>
+          <div class="info-box">
+            <h3>Lokasi Mudah Dijangkau</h3>
+            <p style="color: var(--text-muted);">
+              Komp. Griya Kampus, Gg. Susuk II Blok A7, Padang Bulan, Kec. Medan Baru, Kota Medan, Sumatera Utara 20155.
+            </p>
+          </div>
+          <div class="info-box">
+            <h3>Kontak WhatsApp Toko</h3>
+            <p style="color: var(--text-muted); margin-bottom: 10px;">
+              Butuh konfirmasi cepat untuk tabung gas LPG atau galon? Hubungi kami di <strong>0812-0000-0000</strong>.
+            </p>
+            <a href="profil-toko.html" class="btn btn-secondary btn-sm">Lihat Profil Lengkap Toko</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Hesea Mart</h4>
+          <p>
+            Toko kelontong kebutuhan sehari-hari warga perumahan dan mahasiswa kos di Padang Bulan, Medan.
+            Belanja praktis, cek ketersediaan barang kapan saja, dan ambil langsung di toko.
+          </p>
+        </div>
+        <div>
+          <h4>Jam Operasional &amp; Layanan</h4>
+          <ul>
+            <li>Buka Setiap Hari: 08.00–23.00 WIB</li>
+            <li>Pengambilan: Langsung di Toko (Self-Pickup)</li>
+            <li>Pembayaran: Tunai &amp; QRIS di Toko</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Alamat &amp; Akses</h4>
+          <ul>
+            <li>Komp. Griya Kampus, Gg. Susuk II Blok A7, Padang Bulan, Medan Baru, Kota Medan 20155</li>
+            <li><a href="katalog.html">Lihat Semua Katalog Produk</a></li>
+            <li><a href="admin-login.html">Masuk Portal Pemilik (Admin)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Hesea Mart &mdash; Proyek Kelompok 1 Fasilkom-TI USU</span>
+        <span>Simulasi Frontend Web Application</span>
+      </div>
+    </div>
+  </footer>
+
+
+  <script src="js/data/dummyData.js"></script>
+  <script src="js/services/storageService.js"></script>
+  <script src="js/utils/formatters.js"></script>
+  <script src="js/utils/svgGenerator.js"></script>
+  <script src="js/utils/uiFeedback.js"></script>
+  <script src="js/customer/customerCommon.js"></script>
+  <script src="js/customer/homePage.js"></script>
+
+</body>
+</html>
