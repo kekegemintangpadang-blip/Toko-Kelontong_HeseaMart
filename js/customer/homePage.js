@@ -26,7 +26,8 @@
   .hm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
   .hm-card{display:flex;flex-direction:column;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px}
   .hm-info{cursor:pointer;flex:1;background:none;border:0;padding:0;text-align:left;color:inherit;font:inherit}
-  .hm-info img,.hm-info svg{display:block;width:100%;height:120px;object-fit:contain}
+  .hm-thumb{display:flex;align-items:center;justify-content:center;height:140px;background:#ffffff;border-radius:14px;overflow:hidden}
+  .hm-thumb img,.hm-thumb svg,.hm-info img,.hm-info svg{display:block;width:100%;height:120px;object-fit:contain;background:#ffffff}
   .hm-name{display:block;margin:8px 0 4px;font-weight:600}
   .hm-price{font-weight:800;font-size:1.1rem}
   .hm-stock{display:block;font-size:.78rem;color:#64748b;margin:2px 0 10px}
@@ -37,7 +38,7 @@
   .hm-modal{position:fixed;inset:0;z-index:9999;display:none;place-items:center;padding:16px;background:rgba(15,23,42,.55)}
   .hm-modal.open{display:grid}
   .hm-box{width:100%;max-width:420px;max-height:90vh;overflow:auto;background:#fff;border-radius:16px;padding:20px;box-sizing:border-box}
-  .hm-box img,.hm-box svg{display:block;width:100%;height:160px;object-fit:contain}
+  .hm-box img,.hm-box svg{display:block;width:100%;height:160px;object-fit:contain;background:#ffffff}
   .hm-row{display:flex;gap:10px;align-items:center;margin-top:14px}
   .hm-qty{width:40px;height:42px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;font-size:1.1rem;cursor:pointer}
   @media(max-width:700px){.hm-grid{grid-template-columns:repeat(2,1fr)}.hm-cat small{display:none}}
@@ -55,7 +56,8 @@
   .hm-grid{gap:18px}
   .hm-card{border:0;border-radius:20px;box-shadow:0 4px 18px rgba(20,83,45,.1)}
   .hm-card:hover{box-shadow:0 10px 28px rgba(20,83,45,.2)}
-  .hm-info img,.hm-info svg{height:140px;background:#f0fdf4;border-radius:14px}
+  .hm-thumb{height:140px;background:#ffffff;border-radius:14px}
+  .hm-info img,.hm-info svg{height:120px;background:#ffffff;border-radius:14px}
   .hm-price{color:#15803d;font-size:1.2rem}
   .hm-btn{border-radius:999px}
   .hm-title{margin:32px 0 14px;font-size:1.35rem;color:#14532d}
@@ -79,7 +81,8 @@
   .hm-cat{box-shadow:0 5px 0 #e6c88f;background:#fff}
   .hm-cat.active{background:#ffe8a3;border-color:#c8372d}
   .hm-card{border:2px solid #f0dcb4;box-shadow:0 5px 0 #f0dcb4}
-  .hm-info img,.hm-info svg{background:#fff3d6}
+  .hm-thumb{background:#ffffff;border:1px solid #f3e4c3}
+  .hm-info img,.hm-info svg{background:#ffffff}
   .hm-price{color:#c8372d;font-size:1.35rem}
   .hm-btn{background:#1f5c3a}
   .hm-links a{background:#fff;border:2px solid #f0dcb4}`;
@@ -225,12 +228,29 @@
     return '';
   }
 
-  function image(p) {
+  function appendImageTo(target, p) {
     const d = info(p);
-    if (d.gambar) {
-      return `<img src="${esc(d.gambar)}" alt="${esc(d.nama)}" loading="lazy" onerror="this.onerror=null;this.replaceWith(document.createRange().createContextualFragment(${JSON.stringify(fallbackSvg(d))}))">`;
+    target.innerHTML = '';
+
+    const mountFallback = () => {
+      target.innerHTML = '';
+      const fb = fallbackSvg(d);
+      if (!fb) return;
+      const frag = document.createRange().createContextualFragment(fb);
+      target.appendChild(frag);
+    };
+
+    if (!d.gambar) {
+      mountFallback();
+      return;
     }
-    return fallbackSvg(d);
+
+    const img = document.createElement('img');
+    img.src = d.gambar;
+    img.alt = d.nama;
+    img.loading = 'lazy';
+    img.addEventListener('error', mountFallback, { once: true });
+    target.appendChild(img);
   }
 
   function notify(message, type = 'success') {
@@ -306,16 +326,38 @@
     const d = info(p);
     const card = document.createElement('article');
     card.className = 'hm-card';
-    card.innerHTML = `
-      <button type="button" class="hm-info">
-        ${image(p)}
-        <span class="hm-name">${esc(d.nama)}</span>
-        <span class="hm-price">${rupiah(d.harga)}</span>
-        <span class="hm-stock">${d.stok > 0 ? `Stok ${d.stok} ${esc(d.satuan)}` : 'Habis'}</span>
-      </button>
-      <button type="button" class="hm-btn" ${d.stok > 0 ? '' : 'disabled'}>+ Keranjang</button>`;
-    card.querySelector('.hm-info').addEventListener('click', () => openDetail(p));
-    card.querySelector('.hm-btn').addEventListener('click', () => addToCart(p, 1));
+
+    const infoBtn = document.createElement('button');
+    infoBtn.type = 'button';
+    infoBtn.className = 'hm-info';
+
+    const imgWrap = document.createElement('div');
+    imgWrap.className = 'hm-thumb';
+    appendImageTo(imgWrap, p);
+
+    const nameEl = document.createElement('span');
+    nameEl.className = 'hm-name';
+    nameEl.textContent = d.nama;
+
+    const priceEl = document.createElement('span');
+    priceEl.className = 'hm-price';
+    priceEl.textContent = rupiah(d.harga);
+
+    const stockEl = document.createElement('span');
+    stockEl.className = 'hm-stock';
+    stockEl.textContent = d.stok > 0 ? `Stok ${d.stok} ${d.satuan}` : 'Habis';
+
+    infoBtn.append(imgWrap, nameEl, priceEl, stockEl);
+    infoBtn.addEventListener('click', () => openDetail(p));
+
+    const addBtn = document.createElement('button');
+    addBtn.type = 'button';
+    addBtn.className = 'hm-btn';
+    addBtn.textContent = '+ Keranjang';
+    if (d.stok <= 0) addBtn.disabled = true;
+    addBtn.addEventListener('click', () => addToCart(p, 1));
+
+    card.append(infoBtn, addBtn);
     return card;
   }
 
@@ -326,7 +368,7 @@
     const $ = (id) => modal.querySelector(id);
     active = p;
     qty = 1;
-    $('#hm-img').innerHTML = image(p);
+    appendImageTo($('#hm-img'), p);
     $('#hm-title').textContent = d.nama;
     $('#hm-price').textContent = `${rupiah(d.harga)} / ${d.satuan}`;
     $('#hm-desc').textContent = d.deskripsi;
