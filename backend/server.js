@@ -16,7 +16,10 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
 // --- PRODUK ---
 app.get('/api/products', async (req, res) => {
-  const { data, error } = await supabase.from('products').select('*');
+  const { data, error } = await supabase
+    .from('products')
+    .select('*')
+    .order('id', { ascending: true });
   if (error) return res.status(500).json({ ok: false, message: error.message });
   res.json({ ok: true, data });
 });
@@ -114,9 +117,10 @@ app.post('/api/sales', async (req, res) => {
   res.json({ ok: true, data: data[0] });
 });
 
-app.listen(3000, () => {
-  app.get('/', (req, res) => {
+app.get('/', (req, res) => {
   res.json({ ok: true, message: 'Server HeseaMart aktif!' });
 });
-  console.log('Backend HeseaMart jalan di http://localhost:3000');
+
+app.listen(PORT, () => {
+  console.log(`Backend HeseaMart jalan di http://localhost:${PORT}`);
 });
