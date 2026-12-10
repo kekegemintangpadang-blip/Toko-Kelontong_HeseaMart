@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login Pemilik Toko (Admin) &mdash; Hesea Mart</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body class="login-page">
+  <div class="login-card">
+    <div class="login-header">
+      <div class="login-logo">HM</div>
+      <h1>Portal Admin Hesea Mart</h1>
+      <p>Masuk untuk mengelola stok, harga, penjualan, utang, dan pesanan online.</p>
+    </div>
+
+    <div id="login-error-box" class="alert alert-danger" style="display:none;"></div>
+
+    <form id="admin-login-form" novalidate>
+      <div class="form-group">
+        <label for="login-username">Username Admin</label>
+        <input
+          type="text"
+          id="login-username"
+          class="form-control"
+          placeholder="Masukkan username"
+          autocomplete="username"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="login-password">Password</label>
+        <div class="password-wrap">
+          <input
+            type="password"
+            id="login-password"
+            class="form-control"
+            placeholder="Masukkan password"
+            autocomplete="current-password"
+            required
+          />
+          <button type="button" id="toggle-password-btn" class="password-toggle">Lihat</button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-lg" style="width:100%; margin-top:6px;">
+        Masuk ke Dashboard
+      </button>
+
+      <button type="button" id="fill-demo-btn" class="btn btn-secondary" style="width:100%; margin-top:10px;">
+        Isi Akun Demo Otomatis
+      </button>
+    </form>
+
+    <div class="alert alert-info" style="margin-top:18px; margin-bottom:14px; font-size:0.83rem;">
+      <strong>Akun Demo Simulasi:</strong><br/>
+      Username: <code>admin</code> &bull; Password: <code>heseamart123</code><br/>
+      <small><em>Catatan: Login ini merupakan simulasi frontend untuk keperluan demonstrasi.</em></small>
+    </div>
+
+    <div style="text-align:center;">
+      <a href="index.html" style="font-size:0.88rem; color:var(--green-800); font-weight:600;">
+        &larr; Kembali ke Halaman Pelanggan
+      </a>
+    </div>
+  </div>
+
+  <script src="js/utils/formatters.js"></script>
+  <script src="js/utils/svgGenerator.js"></script>
+  <script src="js/data/dummyData.js"></script>
+  <script src="js/services/storageService.js"></script>
+  <script src="js/admin/adminAuth.js"></script>
+  <script src="js/utils/uiFeedback.js"></script>
+</body>
+</html>

@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cek Kasbon Pelanggan - Hesea Mart</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/customer.css" />
+  <style>
+    :root {
+      --hm-primary: var(--primary-color, var(--primary, #16a34a));
+      --hm-primary-dark: var(--primary-dark, #15803d);
+      --hm-bg: var(--bg-color, #f8fafc);
+      --hm-surface: var(--surface-color, #ffffff);
+      --hm-text: var(--text-color, #0f172a);
+      --hm-muted: var(--text-muted, #475569);
+      --hm-border: var(--border-color, #e2e8f0);
+    }
+
+    body {
+      background-color: var(--hm-bg);
+      color: var(--hm-text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar Konsisten */
+    .hm-navbar {
+      background: var(--hm-surface);
+      border-bottom: 1px solid var(--hm-border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .hm-nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .hm-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--hm-text);
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+    .hm-brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--hm-primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+    .hm-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .hm-nav-links a {
+      text-decoration: none;
+      color: var(--hm-muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+    .hm-nav-links a:hover,
+    .hm-nav-links a.active {
+      color: var(--hm-primary-dark);
+      background: #dcfce7;
+    }
+
+    /* Main Layout */
+    .kasbon-wrapper {
+      max-width: 960px;
+      width: 100%;
+      margin: 28px auto 48px;
+      padding: 0 20px;
+      flex: 1;
+    }
+
+    .page-banner {
+      background: linear-gradient(135deg, #15803d 0%, #16a34a 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 26px 28px;
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .page-banner h1 {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+    }
+    .page-banner p {
+      margin: 0;
+      font-size: 0.92rem;
+      opacity: 0.93;
+      max-width: 580px;
+      line-height: 1.5;
+    }
+    .banner-info {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+
+    /* Form Pencarian Kasbon */
+    .lookup-card {
+      background: var(--hm-surface);
+      border: 1px solid var(--hm-border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    .lookup-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+    .lookup-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .lookup-input {
+      flex: 1;
+      min-width: 230px;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .lookup-input:focus {
+      border-color: var(--hm-primary);
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
+    }
+    .btn-hm {
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .btn-hm-primary {
+      background: var(--hm-primary);
+      color: #ffffff;
+    }
+    .btn-hm-primary:hover { background: var(--hm-primary-dark); }
+    .btn-hm-outline {
+      background: #f8fafc;
+      color: var(--hm-text);
+      border-color: #cbd5e1;
+    }
+    .btn-hm-outline:hover { background: #f1f5f9; }
+    .lookup-hint {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: var(--hm-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Ringkasan Nominal */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 680px) {
+      .summary-grid { grid-template-columns: 1fr; }
+    }
+    .summary-box {
+      background: var(--hm-surface);
+      border: 1px solid var(--hm-border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .summary-box span {
+      display: block;
+      font-size: 0.83rem;
+      color: var(--hm-muted);
+      margin-bottom: 4px;
+    }
+    .summary-box strong {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+    .summary-box.due strong { color: #dc2626; }
+    .summary-box.paid strong { color: #16a34a; }
+
+    /* Kartu Rincian Kasbon */
+    .debt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .debt-card {
+      background: var(--hm-surface);
+      border: 1px solid var(--hm-border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+    }
+    .debt-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--hm-border);
+      flex-wrap: wrap;
+    }
+    .debt-customer {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin: 0 0 4px;
+    }
+    .debt-sub {
+      font-size: 0.85rem;
+      color: var(--hm-muted);
+    }
+    .debt-badge {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .badge-unpaid  { background: #fee2e2; color: #b91c1c; }
+    .badge-partial { background: #fef3c7; color: #b45309; }
+    .badge-paid    { background: #dcfce7; color: #15803d; }
+
+    .debt-amounts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 14px 0;
+      font-size: 0.88rem;
+    }
+    @media (max-width: 560px) {
+      .debt-amounts { grid-template-columns: 1fr; }
+    }
+    .debt-amounts div span {
+      display: block;
+      color: var(--hm-muted);
+      font-size: 0.8rem;
+    }
+
+    .debt-detail-text {
+      font-size: 0.92rem;
+      color: #334155;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .payment-history {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+    }
+    .payment-history-title {
+      font-weight: 700;
+      color: #15803d;
+      margin-bottom: 6px;
+    }
+    .payment-history ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #166534;
+    }
+
+    .debt-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--hm-border);
+      flex-wrap: wrap;
+    }
+
+    .empty-state {
+      background: var(--hm-surface);
+      border: 1px dashed #cbd5e1;
+      border-radius: 16px;
+      padding: 40px 24px;
+      text-align: center;
+    }
+    .empty-state h3 {
+      margin: 0 0 8px;
+      font-size: 1.12rem;
+    }
+    .empty-state p {
+      margin: 0 auto;
+      max-width: 480px;
+      color: var(--hm-muted);
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    @media print {
+      .hm-navbar, .lookup-card, .debt-card-footer, .page-banner {
+        display: none !important;
+      }
+      .debt-card {
+        box-shadow: none;
+        border: 1px solid #94a3b8;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="hm-navbar">
+    <div class="hm-nav-inner">
+      <a href="index.html" class="hm-brand">
+        <span class="hm-brand-icon">HM</span>
+        <span>Hesea Mart</span>
+      </a>
+      <nav class="hm-nav-links" aria-label="Navigasi Pelanggan">
+        <a href="index.html">Beranda</a>
+        <a href="katalog.html">Katalog</a>
+        <a href="keranjang.html">Keranjang</a>
+        <a href="pesanan-saya.html">Pesanan Saya</a>
+        <a href="cek-kasbon.html" class="active">Cek Kasbon</a>
+        <a href="profil-toko.html">Profil Toko</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="kasbon-wrapper">
+    <section class="page-banner">
+      <div>
+        <h1>Cek Catatan &amp; Sisa Kasbon</h1>
+        <p>
+          Khusus pelanggan tetap Hesea Mart (warga sekitar Griya Kampus &amp; anak kos Padang Bulan) untuk memantau rincian belanja kasbon dan status pelunasan secara transparan.
+        </p>
+      </div>
+      <div class="banner-info">
+        <strong>Pelunasan di Toko</strong><br />
+        Tunai atau Scan QRIS Kasir<br />
+        Setiap Hari: 08.00 – 23.00 WIB
+      </div>
+    </section>
+
+    <section class="lookup-card" aria-label="Pencarian Data Kasbon">
+      <form id="kasbon-search-form">
+        <label for="kasbon-query" class="lookup-label">Masukkan Nama Pelanggan atau Nomor HP / WhatsApp</label>
+        <div class="lookup-form">
+          <input
+            type="text"
+            id="kasbon-query"
+            class="lookup-input"
+            placeholder="Contoh: Ibu Rina, Budi, atau 0812..."
+            autocomplete="off"
+          />
+          <button type="submit" class="btn-hm btn-hm-primary">Cek Tagihan</button>
+          <button type="button" id="btn-show-all-demo" class="btn-hm btn-hm-outline">
+            Tampilkan Semua (Mode Demo)
+          </button>
+        </div>
+      </form>
+      <div class="lookup-hint">
+        <span>Data tersinkron otomatis dengan buku kasbon digital admin Hesea Mart.</span>
+        <span id="kasbon-count-info"></span>
+      </div>
+    </section>
+
+    <!-- Ringkasan Total -->
+    <section id="kasbon-summary" class="summary-grid" style="display: none;">
+      <div class="summary-box">
+        <span>Total Nilai Kasbon</span>
+        <strong id="sum-total-debt">Rp 0</strong>
+      </div>
+      <div class="summary-box paid">
+        <span>Sudah Dibayar / Cicilan</span>
+        <strong id="sum-total-paid">Rp 0</strong>
+      </div>
+      <div class="summary-box due">
+        <span>Sisa Tagihan Aktif</span>
+        <strong id="sum-total-remaining">Rp 0</strong>
+      </div>
+    </section>
+
+    <!-- Daftar Hasil Kasbon -->
+    <section id="kasbon-results" class="debt-list" aria-live="polite">
+      <div class="empty-state">
+        <h3>Silakan Cari Nama atau Nomor HP Anda</h3>
+        <p>
+          Ketik nama yang terdaftar di catatan kasbon Hesea Mart untuk melihat rincian transaksi dan sisa tagihan, atau klik tombol <strong>Tampilkan Semua (Mode Demo)</strong> untuk melihat contoh data.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data/dummyData.js"></script>
+  <script src="js/services/storageService.js"></script>
+  <script src="js/utils/formatters.js"></script>
+  <script src="js/utils/uiFeedback.js"></script>
+  <script src="js/customer/debtCheckPage.js"></script>
+</body>
+</html>
