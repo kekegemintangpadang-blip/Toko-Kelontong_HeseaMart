@@ -74,6 +74,7 @@ export default function DebtCheckPage() {
   const [query, setQuery] = useState("");
   const [allCount, setAllCount] = useState(0);
   const [results, setResults] = useState(null);
+  const [printingDebt, setPrintingDebt] = useState(null);
   const { showToast } = useToast();
 
   useEffect(() => {
@@ -82,6 +83,14 @@ export default function DebtCheckPage() {
         if (Array.isArray(list)) setAllCount(list.length);
       })
       .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    const handleAfterPrint = () => {
+      setPrintingDebt(null);
+    };
+    window.addEventListener("afterprint", handleAfterPrint);
+    return () => window.removeEventListener("afterprint", handleAfterPrint);
   }, []);
 
   const handleSearch = async (e) => {
@@ -109,6 +118,13 @@ export default function DebtCheckPage() {
     const allDebts = (Array.isArray(raw) ? raw : []).map(normalizeDebt);
     setResults(allDebts);
     showToast(`Menampilkan ${allDebts.length} catatan kasbon.`, "info", 2200);
+  };
+
+  const handlePrintDebt = (debt) => {
+    setPrintingDebt(debt);
+    setTimeout(() => {
+      window.print();
+    }, 80);
   };
 
   const buildWhatsAppUrl = (debt) => {
@@ -283,7 +299,7 @@ export default function DebtCheckPage() {
                       type="button"
                       className="btn-hm btn-hm-outline"
                       style={{ padding: "8px 14px", fontSize: "0.85rem" }}
-                      onClick={() => window.print()}
+                      onClick={() => handlePrintDebt(debt)}
                     >
                       Cetak Rincian
                     </button>
@@ -304,6 +320,70 @@ export default function DebtCheckPage() {
             ))
           )}
         </section>
+
+        {printingDebt && (
+          <section className="print-receipt" aria-hidden="true">
+            <h2>{STORE_CONFIG.namaToko || "Hesea Mart"}</h2>
+            <p>Rincian Catatan &amp; Sisa Kasbon</p>
+            <hr />
+            <p>
+              <strong>ID Catatan:</strong> {printingDebt.id}
+            </p>
+            <p>
+              <strong>Nama Pelanggan:</strong> {printingDebt.customerName}
+            </p>
+            <p>
+              <strong>No. HP:</strong> {printingDebt.phone}
+            </p>
+            {printingDebt.addressOrNote && (
+              <p>
+                <strong>Alamat / Catatan:</strong> {printingDebt.addressOrNote}
+              </p>
+            )}
+            <p>
+              <strong>Tanggal Catat:</strong> {formatTanggal(printingDebt.date)}
+            </p>
+            {printingDebt.dueDate && (
+              <p>
+                <strong>Jatuh Tempo:</strong> {formatTanggal(printingDebt.dueDate)}
+              </p>
+            )}
+            <p>
+              <strong>Status:</strong> {printingDebt.statusLabel}
+            </p>
+            <hr />
+            <p>
+              <strong>Rincian Barang / Catatan:</strong>{" "}
+              {Array.isArray(printingDebt.description)
+                ? printingDebt.description.map((x) => x.nama || x.name || x).join(", ")
+                : String(printingDebt.description)}
+            </p>
+            <p>
+              <strong>Total Kasbon:</strong> {formatRupiah(printingDebt.totalAmount)}
+            </p>
+            <p>
+              <strong>Sudah Dibayar:</strong> {formatRupiah(printingDebt.paidAmount)}
+            </p>
+            <p>
+              <strong>Sisa Tagihan:</strong> {formatRupiah(printingDebt.remainingAmount)}
+            </p>
+
+            {printingDebt.paymentHistory.length > 0 && (
+              <div>
+                <strong>Riwayat Pembayaran / Cicilan:</strong>
+                <ul>
+                  {printingDebt.paymentHistory.map((p, idx) => (
+                    <li key={idx}>
+                      {formatTanggal(p.tanggal || p.date)}:{" "}
+                      <strong>{formatRupiah(p.jumlah ?? p.nominal ?? p.amount)}</strong>
+                      {p.catatan ? ` — ${p.catatan}` : ""}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </section>
+        )}
       </main>
       <CustomerFooter />
     </>
